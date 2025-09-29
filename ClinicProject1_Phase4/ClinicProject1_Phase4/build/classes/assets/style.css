@@ -1,0 +1,527 @@
+/* 
+  .root
+  الغرض: تنسيق الجذر لكل المشهد — خلفية بتدرّج لوني (linear-gradient) وخط افتراضي ونص فاتح.
+*/
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #0c1f33 0%, #123a55 45%, #135f7f 100%);
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-text-fill: #e6edf3;
+}
+
+/* 
+  الغرض: شريط جانبي بخلفية داكنة متدرجة، حواف دائرية، وظل (drop shadow) لإبراز اللوحة.
+*/
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #0f2236, #0e1c2c);
+    -fx-padding: 18 14;
+    -fx-background-radius: 22;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 24, 0.25, 0, 6);
+}
+/* 
+  الغرض: نصوص الشريط الجانبي — لون فاتح وخط عريض (bold).
+*/
+.sidebar .label {
+    -fx-text-fill: #eaf2fb;
+    -fx-font-weight: bold;
+}
+
+/* 
+  الغرض: أزرار التنقّل الجانبية — خلفية شفافة قليلاً، قياسات ثابتة، محاذاة لليسار، ومؤشر يد (cursor: hand).
+*/
+.nav-button {
+    -fx-background-color: rgba(255,255,255,0.10);
+    -fx-text-fill: #e6edf3;
+    -fx-background-radius: 14;
+    -fx-padding: 10 14;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-min-width: 160;
+    -fx-pref-width: 160;
+    -fx-max-width: 160;
+    -fx-pref-height: 40;
+}
+/* 
+  الغرض: تأثير تحويم (hover) بسيط لزيادة وضوح الزر.
+*/
+.nav-button:hover {
+    -fx-background-color: rgba(255,255,255,0.18);
+}
+/* 
+  الغرض: حالة الزر النشط — تلوين مميّز وحدود خفيفة لإظهار الاختيار الحالي.
+*/
+.nav-button-active {
+    -fx-background-color: rgba(67, 170, 255, 0.25);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-border-color: rgba(67,170,255,0.45);
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+}
+
+/* 
+  الغرض: بطاقات المحتوى الأساسية — خلفية شبه شفافة وحواف مستديرة وظل لطيف.
+*/
+.primary-card {
+    -fx-background-color: rgba(18, 43, 66, 0.85);
+    -fx-background-radius: 18;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.28), 16, 0.25, 0, 5);
+}
+/* 
+  الغرض: تعميم لون النص الفاتح داخل البطاقات وعلى جميع .label افتراضياً.
+*/
+.primary-card .label,
+.label {
+    -fx-text-fill: #e6edf3;
+}
+
+/* 
+  الغرض: الأسلوب الافتراضي للأزرار العامة — خلفية شفافة قليلاً وحواف مستديرة.
+*/
+.button {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-text-fill: #e6edf3;
+    -fx-background-radius: 12;
+    -fx-padding: 10 14;
+}
+/* 
+  الغرض: زيادة الشفافية عند التحويم لإحساس تفاعلي (interactive feedback).
+*/
+.button:hover { -fx-background-color: rgba(255,255,255,0.22); }
+
+/* 
+  الغرض: أزرار الإجراءات البارزة — وزن خط أعلى (600) ومسافات داخلية أكبر.
+*/
+.action-btn {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-text-fill: #e6edf3;
+    -fx-background-radius: 12;
+    -fx-font-weight: 600;
+    -fx-padding: 10 16;
+}
+/* 
+  الغرض: تحويم أخف لإبراز زر الإجراء.
+*/
+.action-btn:hover { -fx-background-color: rgba(255,255,255,0.20); }
+
+/* 
+  الغرض: ستايل موحد لمدخلات النصوص مع خلفية شفافة وحدود خفيفة ونص تلميح (prompt text).
+*/
+.text-field, .password-field, .combo-box-base {
+    -fx-background-color: rgba(255,255,255,0.10);
+    -fx-border-color: rgba(255,255,255,0.16);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #e6edf3;
+    -fx-prompt-text-fill: rgba(230,237,243,0.60);
+    -fx-padding: 8 10;
+}
+
+/* 
+  الغرض: جعل خلفية الجدول شفافة وتخصيص رؤوس الأعمدة والصفوف وحالة التحديد (selection).
+*/
+.table-view {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 8;
+}
+/* 
+  الغرض: شريط رأس الأعمدة بخلفية داكنة وحواف علوية مستديرة.
+*/
+.table-view .column-header-background {
+    -fx-background-color: #0e223d;
+    -fx-background-radius: 12 12 0 0;
+}
+/* 
+  الغرض: إزالة الخلفيات الافتراضية وتحديد ارتفاع الرأس وحدوده.
+*/
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 36px;
+    -fx-border-color: transparent;
+}
+/* 
+  الغرض: نص رأس العمود — أبيض وعريض (700).
+*/
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+}
+/* 
+  صفوف الجدول (rows) — ألوان متناوبة (zebra) وحالة التحديد.
+*/
+.table-view .table-row-cell { -fx-background-color: rgba(255,255,255,0.06); }
+.table-view .table-row-cell:odd { -fx-background-color: rgba(255,255,255,0.04); }
+.table-view .table-row-cell:selected { -fx-background-color: rgba(67,170,255,0.35); }
+.table-view .table-row-cell:selected .table-cell { -fx-text-fill: white; }
+/* 
+  الغرض: حجم خط داخلي، حواشٍ، وحد سفلي خفيف للفصل البصري.
+*/
+.table-view .table-cell {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-padding: 6 10;
+    -fx-border-color: transparent transparent rgba(255,255,255,0.06) transparent;
+}
+.table-view .table-cell .text { -fx-fill: white; }
+/* 
+  الغرض: نص العنصر الفارغ داخل الجدول بلون باهت.
+*/
+.table-view .placeholder .label { -fx-text-fill: rgba(230,237,243,0.6); }
+
+/* 
+  الغرض: غلاف عام لشاشة تسجيل الدخول — يُستخدم كأساس لتجميع أنماط login.
+*/
+.login-root { }
+
+/* 
+  الغرض: بطاقة شفافة (glass-like) لواجهة تسجيل الدخول مع ظل ناعم وحواف دائرية.
+*/
+.login-root .login-card {
+    -fx-background-color: rgba(0,0,0,0.0);
+    -fx-background-radius: 22;
+    -fx-border-color: transparent;
+    -fx-border-radius: 22;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 24, 0.25, 0, 6);
+}
+
+/* 
+  حقول إدخال تسجيل الدخول (داخل .login-root)
+  الغرض: خلفية شفافة وحدود واضحة ولون تلميح (prompt) أنعم، مع إبراز عند التركيز (focused).
+*/
+.login-root .text-field, .login-root .password-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e6edf3;
+    -fx-prompt-text-fill: rgba(230,237,243,0.55);
+    -fx-border-color: rgba(255,255,255,0.28);
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 10 12;
+}
+.login-root .text-field:focused, .login-root .password-field:focused {
+    -fx-border-color: #39a8ff;
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 16, 0.25, 0, 4);
+}
+
+/* 
+  الغرض: زر الدخول — تدرّج لوني (gradient) مع وزن خط أعلى وظل بسيط وحجم padding مريح.
+*/
+.login-root .login-btn {
+    -fx-background-color: linear-gradient(to right, #35c2ff, #2a7fe6);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-background-radius: 16;
+    -fx-padding: 10 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0.2, 0, 2);
+}
+/* حالات التحويم والضغط لزر الدخول */
+.login-root .login-btn:hover   { -fx-background-color: linear-gradient(to right, #43cbff, #3490f0); }
+.login-root .login-btn:pressed { -fx-background-color: #2a74cc; }
+/* 
+  الغرض: نسخة أعرض للزر — عرض ثابت لتناسق التخطيط (layout consistency).
+*/
+.login-root .login-btn-wide { -fx-min-width: 200; -fx-pref-width: 200; }
+
+/* 
+  الغرض: عنوان شاشة الدخول — حجم كبير، وزن عريض جداً، ولون أبيض.
+*/
+.login-root .login-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 28;
+}
+
+/* 
+  الغرض: بطاقة التسجيل — نفس فلسفة الزجاج الشفاف (glass) مع ظل وحواف دائرية.
+*/
+.signup-card {
+    -fx-background-color: rgba(0,0,0,0.0);
+    -fx-background-radius: 22;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 24, 0.25, 0, 6);
+}
+
+/* 
+  الغرض: زر إنشاء حساب — تدرّج مشابه لـ login-btn مع تأثيرات تحويم/ضغط.
+*/
+.signup-btn {
+    -fx-background-color: linear-gradient(to right, #35c2ff, #2a7fe6);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-background-radius: 16;
+    -fx-padding: 10 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0.2, 0, 2);
+}
+.signup-btn:hover   { -fx-background-color: linear-gradient(to right, #43cbff, #3490f0); }
+.signup-btn:pressed { -fx-background-color: #2a74cc; }
+
+/* 
+  الغرض: حاوية نماذج المصادقة — خلفية شبه شفافة، حواف دائرية، وظل لإبراز الكارد.
+*/
+.auth-card {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-background-radius: 20;
+    -fx-padding: 28;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 20, 0.25, 0, 6);
+}
+/* 
+  الغرض: تسميات الحقول — حجم متوسط، لون شبه أبيض، ووزن 600 لوضوح أعلى.
+*/
+.form-label {
+    -fx-text-fill: rgba(255,255,255,0.85);
+    -fx-font-size: 13.5;
+    -fx-font-weight: 600;
+}
+
+/* 
+  الغرض: ستايل موحد لصناديق الاختيار (ComboBox) — خلفية شفافة وحدود واضحة ونص تلميح.
+*/
+.combo-box, .combo-box-base {
+    -fx-background-color: rgba(255,255,255,0.10);
+    -fx-border-color: rgba(255,255,255,0.25);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255,255,255,0.65);
+}
+/* 
+  الغرض: خلايا القائمة المنسدلة — نص أبيض وخلفية شفافة مع تحويم أخف.
+*/
+.combo-box .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+}
+.combo-box .list-cell:hover { -fx-background-color: rgba(255,255,255,0.15); }
+/* 
+  الغرض: خلفية منبثقة داكنة تُحافظ على طابع الواجهة.
+*/
+.combo-box-popup .list-view {
+    -fx-background-color: rgba(15, 30, 50, 0.95);
+    -fx-control-inner-background: transparent;
+}
+/* 
+  الغرض: شكل السهم (arrow) مخصص على هيئة مثلث بسيط (SVG path).
+*/
+.combo-box .arrow, .combo-box .arrow-button {
+    -fx-background-color: transparent;
+    -fx-shape: "M0,0 L0,4 L4,2 Z";
+}
+
+/* 
+  .content-wrap
+  الغرض: حواشٍ (padding) ومسافات (spacing) عامة لوعاء المحتوى الأساسي.
+*/
+.content-wrap { -fx-padding: 24 24 32 24; -fx-spacing: 24; }
+
+/* 
+  الغرض: بطاقة مؤشرات/KPIs — خلفية شفافة، ظل، حدود خفيفة، وحركة تحويم بسيطة.
+*/
+.stats-card {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-background-radius: 18;
+    -fx-padding: 24 28;
+    -fx-min-height: 180;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 16, 0.22, 0, 4);
+    -fx-cursor: hand;
+    -fx-scale-x: 1.0;
+    -fx-scale-y: 1.0;
+    -fx-translate-y: 0;
+    -fx-border-color: rgba(255,255,255,0.08);
+    -fx-border-radius: 18;
+}
+/* تحويم البطاقة: إضاءة بسيطة لزيادة الوضوح */
+.stats-card:hover { -fx-background-color: rgba(255,255,255,0.16); }
+
+/* 
+  الغرض: ضبط أحجام الأيقونة والقيمة الرئيسية (KPI) والتسمية التوضيحية.
+*/
+.stats-icon  { -fx-font-size: 22; }
+.kpi         { -fx-font-size: 38; -fx-font-weight: 800; -fx-text-fill: #ffffff; }
+.kpi-caption { -fx-font-size: 13; -fx-text-fill: rgba(230,237,243,0.85); }
+
+/* 
+  الغرض: صف بطاقات الإحصاءات — توسيط العناصر ومسافات أفقية متوازنة.
+*/
+.stats-row { -fx-spacing: 28; -fx-alignment: center; }
+
+/* 
+  الغرض: أقسام أزرار الإجراءات في الداشبورد — محاذاة وسطية ومسافات متساوية.
+*/
+.dash-actions-wrap { -fx-alignment: center; -fx-spacing: 32; }
+.dash-actions-col  { -fx-alignment: center; -fx-spacing: 20; }
+
+/* 
+  الغرض: أزرار كبيرة على شكل بطاقات داخل الداشبورد — ظلال وحواف دائرية وخط عريض.
+*/
+.dash-card-btn {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-text-fill: #e6edf3;
+    -fx-font-weight: 600;
+    -fx-background-radius: 14;
+    -fx-pref-height: 62;
+    -fx-font-size: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 20, 0.25, 0, 6);
+}
+/* تحويم زر البطاقة: زيادة خفيفة في السطوع */
+.dash-card-btn:hover { -fx-background-color: rgba(255,255,255,0.20); }
+
+/* 
+  الغرض: تخصيص عرض/ارتفاع السحب (thumb) والمسارات (track) مع ظلال بسيطة.
+*/
+.scroll-bar:vertical   { -fx-pref-width: 10;  }
+.scroll-bar:horizontal { -fx-pref-height: 10; }
+.scroll-bar { -fx-background-color: transparent; }
+
+/* مسار شريط التمرير (track) */
+.scroll-bar:vertical .track,
+.scroll-bar:horizontal .track {
+  -fx-background-color: rgba(255,255,255,0.06);
+  -fx-background-radius: 10;
+  -fx-background-insets: 0;
+}
+/* مقبض التمرير (thumb) + حالات hover/pressed */
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+  -fx-background-color: rgba(255,255,255,0.28);
+  -fx-background-insets: 0;
+  -fx-background-radius: 10;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 8, 0.3, 0, 1);
+}
+.scroll-bar:vertical .thumb:hover,
+.scroll-bar:horizontal .thumb:hover {
+  -fx-background-color: rgba(255,255,255,0.38);
+}
+.scroll-bar:vertical .thumb:pressed,
+.scroll-bar:horizontal .thumb:pressed {
+  -fx-background-color: rgba(67,170,255,0.55);
+}
+/* أزرار الزيادة/النقصان — إخفاء السهم والخلفية لإطلالة نظيفة */
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+  -fx-background-color: transparent;
+  -fx-padding: 0;
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+  -fx-shape: "";
+  -fx-padding: 0;
+}
+/* زوايا الجداول و ScrollPane شفافة */
+.table-view .corner,
+.scroll-pane .corner {
+  -fx-background-color: transparent;
+}
+/* خلفية منطقة العرض داخل ScrollPane شفافة */
+.scroll-pane > .viewport {
+  -fx-background-color: transparent;
+}
+
+/* 
+  الغرض: عناوين ترحيبية كبيرة بظل خفيف ونص ثانوي أقل بروزاً.
+*/
+.welcome-title {
+    -fx-font-size: 34;
+    -fx-font-weight: 900;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 10, 0.3, 0, 2);
+}
+.welcome-subtitle {
+    -fx-font-size: 15;
+    -fx-text-fill: rgba(230,237,243,0.92);
+}
+
+/* 
+  إعادة تأكيد حالات التحويم لحفظ التناسق
+  الغرض: توحيد hover لكل من .stats-card و .dash-card-btn.
+*/
+.stats-card, .dash-card-btn {
+  -fx-translate-y: 0;
+}
+.stats-card:hover {
+  -fx-background-color: rgba(255,255,255,0.16);
+}
+.dash-card-btn:hover {
+  -fx-background-color: rgba(255,255,255,0.20);
+}
+
+/* 
+  .app-dialog
+  الغرض: حوار (Dialog) بتصميم داكن شفاف قليلاً، مع ظل وحواف دائرية.
+*/
+.app-dialog {
+  -fx-background-color: rgba(15, 30, 50, 0.95);
+  -fx-background-radius: 16;
+  -fx-padding: 16;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.40), 24, 0.28, 0, 6);
+}
+/* نصوص داخل الحوار — لون فاتح */
+.app-dialog .label {
+  -fx-text-fill: #e6edf3;
+}
+/* رأس الحوار وشريط الأزرار — إزالة الخلفية لشفافية أعلى */
+.app-dialog > .header-panel,
+.app-dialog > .button-bar > .container {
+  -fx-background-color: transparent;
+}
+/* محتوى الحوار — حجم خط متوسط ولون شبه أبيض */
+.app-dialog .content.label {
+  -fx-text-fill: rgba(230,237,243,0.95);
+  -fx-font-size: 13.5px;
+}
+/* أزرار الحوار — ستايل عام + default/cancel حالات خاصة */
+.app-dialog .button {
+  -fx-background-color: rgba(255,255,255,0.12);
+  -fx-text-fill: #e6edf3;
+  -fx-font-weight: 600;
+  -fx-background-radius: 12;
+  -fx-padding: 8 14;
+}
+.app-dialog .button:hover {
+  -fx-background-color: rgba(255,255,255,0.20);
+}
+.app-dialog .button:default {
+  -fx-background-color: linear-gradient(to right, #35c2ff, #2a7fe6);
+  -fx-text-fill: white;
+}
+.app-dialog .button:default:hover {
+  -fx-background-color: linear-gradient(to right, #43cbff, #3490f0);
+}
+.app-dialog .button:cancel {
+  -fx-background-color: rgba(255,255,255,0.12);
+}
+/* ===== Hover motion for dashboard cards ===== */
+.stats-card {
+  -fx-background-color: rgba(255,255,255,0.06);
+  -fx-background-radius: 14;
+  -fx-padding: 16;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0.3, 0, 2);
+  -fx-cursor: hand;
+}
+
+.stats-card:hover {
+  -fx-translate-y: -6px;       /* يطلع لفوق شوي */
+  -fx-scale-x: 1.03;           /* تكبير خفيف */
+  -fx-scale-y: 1.03;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 16, 0.5, 0, 6);
+}
+
+/* ===== Hover motion for the big dashboard buttons ===== */
+.dash-card-btn {
+  -fx-background-radius: 12;
+  -fx-padding: 14 18;
+  -fx-font-size: 14px;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 8, 0.3, 0, 2);
+  -fx-cursor: hand;
+}
+
+.dash-card-btn:hover {
+  -fx-translate-y: -4px;
+  -fx-scale-x: 1.02;
+  -fx-scale-y: 1.02;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.40), 14, 0.5, 0, 5);
+}

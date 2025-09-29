@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.PatientsController">
+
+    <left>
+        <VBox spacing="10" styleClass="sidebar">
+            <Label text="Clinic Pro Scheduler"/>
+            <Separator/>
+            <Button text="Dashboard"    styleClass="nav-button" onAction="#goDashboard"/>
+            <Button text="Patients"     styleClass="nav-button nav-button-active"/>
+            <Button text="Doctors"      styleClass="nav-button" onAction="#goDoctors"/>
+            <Button text="Appointments" styleClass="nav-button" onAction="#goAppointments"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Button text="Logout"       styleClass="nav-button" onAction="#logout"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets topRightBottomLeft="24"/>
+            </padding>
+            <Label text="Patients" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+
+            <HBox spacing="16">
+                <VBox spacing="10" styleClass="primary-card" prefWidth="360">
+                    <Label text="Add / Edit Patient" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                    <TextField fx:id="nameField"  promptText="Full name"  styleClass="text-field"/>
+                    <TextField fx:id="phoneField" promptText="Phone"      styleClass="text-field"/>
+                    <TextField fx:id="emailField" promptText="Email"      styleClass="text-field"/>
+                    <HBox spacing="10">
+                        <Button text="Add"    onAction="#handleAdd"/>
+                        <Button text="Update" onAction="#handleUpdate"/>
+                        <Button text="Delete" onAction="#handleDelete"/>
+                        <Button text="Clear"  onAction="#handleClear"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="10" styleClass="primary-card" HBox.hgrow="ALWAYS">
+                    <Label text="Patients List" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtSearchName" promptText="Search by name" HBox.hgrow="ALWAYS" onAction="#applyFilters"/>
+                        <Button fx:id="btnSearch" text="Search" onAction="#applyFilters"/>
+                        <ComboBox fx:id="cmbSort" prefWidth="160" promptText="Sort by" onAction="#applyFilters"/>
+                    </HBox>
+
+                    <TableView fx:id="table" prefHeight="420">
+                        <columns>
+                            <TableColumn fx:id="colId"    text="ID"    prefWidth="70"  sortable="true"/>
+                            <TableColumn fx:id="colName"  text="Name"  prefWidth="180" sortable="true"/>
+                            <TableColumn fx:id="colPhone" text="Phone" prefWidth="140" sortable="true"/>
+                            <TableColumn fx:id="colEmail" text="Email" prefWidth="200" sortable="true"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

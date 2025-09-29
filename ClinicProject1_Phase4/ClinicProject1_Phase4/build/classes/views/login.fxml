@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.LoginController"
+            styleClass="login-root">
+
+    <stylesheets>
+        <URL value="@../assets/style.css"/>
+    </stylesheets>
+
+    <center>
+        <VBox spacing="16" alignment="CENTER">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <VBox spacing="14" maxWidth="420" styleClass="auth-card">
+
+                <Label text="Clinic Pro Scheduler" styleClass="login-title"/>
+
+                <VBox spacing="6" maxWidth="Infinity">
+                    <Label text="Email" styleClass="form-label"/>
+                    <TextField fx:id="emailField" promptText="example@clinic.com"
+                               styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="6" maxWidth="Infinity">
+                    <Label text="Password" styleClass="form-label"/>
+                    <PasswordField fx:id="passwordField" promptText="••••••••"
+                                   styleClass="password-field" maxWidth="Infinity"/>
+                </VBox>
+
+                <!-- تم تعديل الهاندلر إلى onLogin -->
+                <Button text="Login"
+                        onAction="#onLogin"
+                        styleClass="login-btn"
+                        maxWidth="Infinity" prefHeight="42"/>
+
+                <!-- تم تعديل الهاندلر إلى onGoToSignup -->
+                <Hyperlink text="Create an account" onAction="#onGoToSignup"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

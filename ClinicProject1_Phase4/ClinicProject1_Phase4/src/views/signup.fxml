@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.SignupController">
+
+    <center>
+        <VBox spacing="16" alignment="CENTER">
+            <padding>
+                <Insets topRightBottomLeft="24"/>
+            </padding>
+
+            <VBox spacing="14" maxWidth="420" styleClass="auth-card">
+
+                <Label text="Create Account"
+                       style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                <VBox spacing="6">
+                    <Label text="First name" styleClass="form-label"/>
+                    <TextField fx:id="firstNameField" promptText="First name"
+                               styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Last name" styleClass="form-label"/>
+                    <TextField fx:id="lastNameField" promptText="Last name"
+                               styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Email" styleClass="form-label"/>
+                    <TextField fx:id="emailField" promptText="example@clinic.com"
+                               styleClass="text-field" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Password" styleClass="form-label"/>
+                    <PasswordField fx:id="passwordField" promptText="••••••••"
+                                   styleClass="password-field" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Confirm password" styleClass="form-label"/>
+                    <PasswordField fx:id="confirmPasswordField" promptText="••••••••"
+                                   styleClass="password-field" maxWidth="Infinity"/>
+                </VBox>
+
+                <Button text="Sign Up"
+                        onAction="#onSignup"
+                        styleClass="signup-btn"
+                        maxWidth="Infinity" prefHeight="42"/>
+
+                <Hyperlink text="Back to login" onAction="#onGoToLogin"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

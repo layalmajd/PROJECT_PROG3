@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.DashboardController">
+
+    <stylesheets>
+        <URL value="@../assets/style.css"/>
+    </stylesheets>
+
+    <left>
+        <VBox spacing="10" styleClass="sidebar">
+            <Label text="Clinic Pro Scheduler"/>
+            <Separator/>
+            <Button text="Dashboard"    styleClass="nav-button nav-button-active"/>
+            <Button text="Patients"     styleClass="nav-button" onAction="#goPatients"/>
+            <Button text="Doctors"      styleClass="nav-button" onAction="#goDoctors"/>
+            <Button text="Appointments" styleClass="nav-button" onAction="#goAppointments"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Button text="Logout"       styleClass="nav-button" onAction="#logout"/>
+        </VBox>
+    </left>
+
+    <center>
+    <VBox spacing="22" alignment="TOP_CENTER" styleClass="content-wrap" fillWidth="true">
+        <padding><Insets topRightBottomLeft="24"/></padding>
+
+        <!-- الترحيب -->
+        <VBox spacing="6" styleClass="welcome-header">
+            <Label fx:id="welcomeTitle" text="Welcome back!" styleClass="welcome-title"/>
+            <Label text="Manage patients, doctors, and appointments with an efficient workflow."
+                   styleClass="welcome-subtitle"/>
+        </VBox>
+
+<HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+    <GridPane hgap="28" alignment="CENTER_LEFT" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <VBox GridPane.columnIndex="0" GridPane.hgrow="ALWAYS" maxWidth="Infinity"
+              styleClass="stats-card" alignment="CENTER" spacing="10" prefHeight="170">
+            <Label text="👤" styleClass="stats-icon"/>
+            <Label fx:id="patientsCount" styleClass="kpi" text="0"/>
+            <Label text="Patients" styleClass="kpi-caption"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" maxWidth="Infinity"
+              styleClass="stats-card" alignment="CENTER" spacing="10" prefHeight="170">
+         <Label text="⚕" styleClass="stats-icon" style="-fx-font-size: 32;"/>
+
+            <Label fx:id="doctorsCount" styleClass="kpi" text="0"/>
+            <Label text="Doctors" styleClass="kpi-caption"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="2" GridPane.hgrow="ALWAYS" maxWidth="Infinity"
+              styleClass="stats-card" alignment="CENTER" spacing="10" prefHeight="170">
+            <Label text="📅" styleClass="stats-icon"/>
+            <Label fx:id="todayCount" styleClass="kpi" text="0"/>
+            <Label text="Today's Appointments" styleClass="kpi-caption"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="3" GridPane.hgrow="ALWAYS" maxWidth="Infinity"
+              styleClass="stats-card" alignment="CENTER" spacing="10" prefHeight="170">
+            <Label text="⏭️" styleClass="stats-icon"/>
+            <Label fx:id="upcomingCount" styleClass="kpi" text="0"/>
+            <Label text="Upcoming" styleClass="kpi-caption"/>
+        </VBox>
+    </GridPane>
+</HBox>
+
+<HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+    <GridPane hgap="28" alignment="CENTER_LEFT" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <VBox GridPane.columnIndex="0" alignment="CENTER" spacing="20" fillWidth="true" maxWidth="Infinity">
+            <Button text="View Patients"     onAction="#goPatients"     styleClass="dash-card-btn" maxWidth="Infinity"/>
+            <Button text="View Appointments" onAction="#goAppointments" styleClass="dash-card-btn" maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox GridPane.columnIndex="1" alignment="CENTER" spacing="20" fillWidth="true" maxWidth="Infinity">
+            <Button text="View Doctors"      onAction="#goDoctors"      styleClass="dash-card-btn" maxWidth="Infinity"/>
+            <Button text="View Schedules"    onAction="#goAppointments" styleClass="dash-card-btn" maxWidth="Infinity"/>
+        </VBox>
+    </GridPane>
+</HBox>
+
+    </VBox>
+</center>
+
+</BorderPane>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.DoctorsController">
+
+    <left>
+        <VBox spacing="10" styleClass="sidebar">
+            <Label text="Clinic Pro Scheduler" />
+            <Separator />
+            <Button onAction="#goDashboard" styleClass="nav-button" text="Dashboard" />
+            <Button onAction="#goPatients" styleClass="nav-button" text="Patients" />
+            <Button styleClass="nav-button nav-button-active" text="Doctors" />
+            <Button onAction="#goAppointments" styleClass="nav-button" text="Appointments" />
+            <Pane VBox.vgrow="ALWAYS" />
+            <Button onAction="#logout" styleClass="nav-button" text="Logout" />
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets topRightBottomLeft="24" />
+            </padding>
+            <Label style="-fx-font-size: 28; -fx-font-weight: bold;" text="Doctors" />
+
+            <HBox spacing="16">
+                <VBox prefWidth="360" spacing="10" styleClass="primary-card">
+                    <Label style="-fx-font-size: 16; -fx-font-weight: bold;" text="Add / Edit Doctor" />
+                    <TextField fx:id="nameField" promptText="Full name" styleClass="text-field" />
+                    <TextField fx:id="specialtyField" promptText="Specialty" styleClass="text-field" />
+                    <HBox spacing="10">
+                        <Button onAction="#handleAdd" text="Add" />
+                        <Button onAction="#handleUpdate" text="Update" />
+                        <Button onAction="#handleDelete" text="Delete" />
+                        <Button onAction="#handleClear" text="Clear" />
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="10" styleClass="primary-card" HBox.hgrow="ALWAYS">
+                    <Label style="-fx-font-size: 16; -fx-font-weight: bold;" text="Doctors List" />
+
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <TextField fx:id="txtSearch" promptText="Search by name / Specialty" HBox.hgrow="ALWAYS" onAction="#applyFilters"/>
+                        <Button fx:id="btnSearch" text="Search" onAction="#applyFilters"/>
+                        <ComboBox fx:id="cmbSort" prefWidth="180" promptText="Sort by" onAction="#applyFilters"/>
+                    </HBox>
+
+                    <TableView fx:id="table" prefHeight="420">
+                        <columns>
+                            <TableColumn fx:id="colId" prefWidth="70" text="ID" sortable="true"/>
+                            <TableColumn fx:id="colName" prefWidth="220" text="Name" sortable="true"/>
+                            <TableColumn fx:id="colSpecialty" prefWidth="220" text="Specialty" sortable="true"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

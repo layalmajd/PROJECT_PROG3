@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.AppointmentsController">
+
+    <left>
+        <VBox spacing="10" styleClass="sidebar">
+            <Label text="Clinic Pro Scheduler"/>
+            <Separator/>
+            <Button text="Dashboard"    styleClass="nav-button" onAction="#goDashboard"/>
+            <Button text="Patients"     styleClass="nav-button" onAction="#goPatients"/>
+            <Button text="Doctors"      styleClass="nav-button" onAction="#goDoctors"/>
+            <Button text="Appointments" styleClass="nav-button nav-button-active"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Button text="Logout"       styleClass="nav-button" onAction="#logout"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets topRightBottomLeft="24"/>
+            </padding>
+            <Label text="Appointments" style="-fx-font-size: 28; -fx-font-weight: bold;"/>
+
+            <HBox spacing="16">
+                <!-- Form -->
+                <VBox spacing="10" styleClass="primary-card" prefWidth="380">
+                    <Label text="Schedule Appointment" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+                    <Label text="Patient"/>
+                    <ComboBox fx:id="patientBox" promptText="Select patient"/>
+
+                    <Label text="Doctor"/>
+                    <ComboBox fx:id="doctorBox" promptText="Select doctor"/>
+
+                    <Label text="Date"/>
+                    <DatePicker fx:id="datePicker"/>
+
+                    <Label text="Time (HH:mm)"/>
+                    <TextField fx:id="timeField" promptText="e.g. 14:30" styleClass="text-field"/>
+
+                    <HBox spacing="10">
+                        <Button text="Schedule" onAction="#handleSchedule"/>
+                        <Button text="Update"   onAction="#handleUpdateAppointment"/>
+                        <Button text="Cancel"   onAction="#handleDeleteAppointment"/>
+                        <Button text="Clear"    onAction="#handleClear"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="10" styleClass="primary-card" HBox.hgrow="ALWAYS">
+                    <Label text="All Appointments" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtSearchName" promptText="Search by patient/doctor" HBox.hgrow="ALWAYS" onAction="#applyFilters"/>
+                        <DatePicker fx:id="dpSearchDate" onAction="#applyFilters"/>
+                        <Button fx:id="btnSearch" text="Search" onAction="#applyFilters"/>
+                        <ComboBox fx:id="cmbSort" prefWidth="180" promptText="Sort by" onAction="#applyFilters"/>
+                    </HBox>
+
+                    <TableView fx:id="table" prefHeight="420">
+                        <columns>
+                            <TableColumn fx:id="colId"      text="ID"      prefWidth="70"  sortable="true"/>
+                            <TableColumn fx:id="colPatient" text="Patient" prefWidth="180" sortable="true"/>
+                            <TableColumn fx:id="colDoctor"  text="Doctor"  prefWidth="180" sortable="true"/>
+                            <TableColumn fx:id="colDate"    text="Date"    prefWidth="110" sortable="true"/>
+                            <TableColumn fx:id="colTime"    text="Time"    prefWidth="90"  sortable="true"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
